@@ -1,0 +1,15 @@
+node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*.sqlite3
+dist/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.orig
+*.rej
