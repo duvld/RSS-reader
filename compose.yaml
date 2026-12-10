@@ -16,5 +16,9 @@ services:
         - "8000:8000"
       volumes:
         - "./backend:/app"
+        - "database:/data"
       env_file:
         - .env
+
+volumes:
+  database:
