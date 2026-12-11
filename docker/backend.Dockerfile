@@ -2,6 +2,9 @@ FROM python:3.14.10-slim-trixie
 
 WORKDIR /app
 
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends sqlite3
+
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 
