@@ -11,5 +11,3 @@ dist/
 .idea/
 .DS_Store
 Thumbs.db
-*.orig
-*.rej
