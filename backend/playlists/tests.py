@@ -1,6 +1,7 @@
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
+from playlists.serializers import CreatePlaylistSerializer
 from playlists.services import create_playlist
 
 from .models import Feed, Playlist, PlaylistFeed
@@ -65,3 +66,37 @@ class CreatePlaylistTest(TestCase):
             sorted(playlist.feeds.values_list("url", flat=True)),
             sorted(expected_feeds),
         )
+
+
+class CreatePlaylistSerializerTest(TestCase):
+    def test_accepts_https(self):
+        https_payload = {"feeds": ["https://good.one/"]}
+        serializer = CreatePlaylistSerializer(data=https_payload)
+
+        self.assertTrue(serializer.is_valid())
+        self.assertEqual(serializer.validated_data, https_payload)
+        self.assertEqual(serializer.errors, {})
+
+    def test_rejects_http(self):
+        http_payload = {"feeds": ["http://bad.one/", "https://good.one/"]}
+        serializer = CreatePlaylistSerializer(data=http_payload)
+
+        self.assertFalse(serializer.is_valid())
+        self.assertEqual(serializer.validated_data, {})
+        self.assertIn("feeds", serializer.errors)
+
+    def test_rejects_gibberish(self):
+        gibberish_payload = {"feeds": ["hdfa://asdfda.com/"]}
+        serializer = CreatePlaylistSerializer(data=gibberish_payload)
+
+        self.assertFalse(serializer.is_valid())
+        self.assertEqual(serializer.validated_data, {})
+        self.assertIn("feeds", serializer.errors)
+
+    def test_rejects_empty(self):
+        empty_payload = {"feeds": []}
+        serializer = CreatePlaylistSerializer(data=empty_payload)
+
+        self.assertFalse(serializer.is_valid())
+        self.assertEqual(serializer.validated_data, {})
+        self.assertIn("feeds", serializer.errors)
