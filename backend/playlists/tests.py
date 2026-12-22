@@ -1,6 +1,8 @@
 from django.db import IntegrityError, transaction
 from django.test import TestCase
 
+from playlists.services import create_playlist
+
 from .models import Feed, Playlist, PlaylistFeed
 
 
@@ -29,3 +31,37 @@ class PlaylistFeedTest(TestCase):
         with self.assertRaises(IntegrityError):
             with transaction.atomic():
                 PlaylistFeed.objects.create(playlist=playlist, feed=feed)
+
+
+class CreatePlaylistTest(TestCase):
+    def test_create_playlist_from_different_urls(self):
+        feeds = [
+            "https://example.com/rss1",
+            "https://example.com/rss2",
+            "https://example.com/rss3",
+        ]
+
+        playlist = create_playlist(feeds)
+
+        self.assertEqual(
+            sorted(playlist.feeds.values_list("url", flat=True)), sorted(feeds)
+        )
+
+    def test_create_playlist_with_duplicate_params(self):
+        feeds = [
+            "https://example.com/rss1",
+            "https://example.com/rss1",
+            "https://example.com/rss3",
+        ]
+
+        expected_feeds = [
+            "https://example.com/rss1",
+            "https://example.com/rss3",
+        ]
+
+        playlist = create_playlist(feeds)
+
+        self.assertEqual(
+            sorted(playlist.feeds.values_list("url", flat=True)),
+            sorted(expected_feeds),
+        )
