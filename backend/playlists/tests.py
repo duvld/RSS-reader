@@ -1,5 +1,6 @@
 from django.db import IntegrityError, transaction
-from django.test import TestCase
+from django.test import TestCase, override_settings
+from rest_framework.test import APIClient
 
 from playlists.serializers import CreatePlaylistSerializer
 from playlists.services import create_playlist
@@ -100,3 +101,52 @@ class CreatePlaylistSerializerTest(TestCase):
         self.assertFalse(serializer.is_valid())
         self.assertEqual(serializer.validated_data, {})
         self.assertIn("feeds", serializer.errors)
+
+@override_settings(ALLOWED_HOSTS=["testserver"])
+class CreatePlaylistViewTest(TestCase):
+    def setUp(self):
+        self.api_client: APIClient = APIClient()
+
+    def test_create_playlist_success(self):
+        feeds = ["https://good.one/", "https://also-good.one"]
+        response = self.api_client.post(
+            "/api/playlists/",
+            {"feeds": feeds},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 201)
+
+        db_feeds = sorted(
+            Playlist.objects.get(pk=response.data["id"]).feeds.values_list(
+                "url", flat=True
+            )
+        )
+        self.assertEqual(
+            db_feeds,
+            sorted(feeds)
+        )
+
+    def test_create_playlist_empty_payload(self):
+        feeds = []
+        response = self.api_client.post(
+            "/api/playlists/",
+            {"feeds": feeds},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertTrue(response.data["feeds"][0])
+        self.assertEqual(Playlist.objects.count(), 0)
+
+    def test_create_playlist_bad_url(self):
+        feeds = ["https://good.one/", "http://bad.one"]
+        response = self.api_client.post(
+            "/api/playlists/",
+            {"feeds": feeds},
+            format="json",
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertTrue(response.data["feeds"][0])
+        self.assertEqual(Playlist.objects.count(), 0)
