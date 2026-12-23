@@ -1,7 +1,7 @@
-import { Box } from "@mantine/core"
+import CreatePlaylistForm from "./components/CreatePlaylistForm"
 
 function App() {
-  return <Box>Hello World!</Box>
+  return <CreatePlaylistForm />
 }
 
 export default App
