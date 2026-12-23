@@ -1,11 +1,11 @@
-import { Button, Flex, Paper, TagsInput, Text } from "@mantine/core"
+import { Box, Button, Flex, Paper, TagsInput, Text } from "@mantine/core"
 import { useState } from "react"
 import useCreatePlaylist from "../hooks/useCreatePlaylist"
 
 export default function CreatePlaylistForm() {
   const [feeds, setFeeds] = useState<string[]>([])
 
-  const { mutate, isPending, isError } = useCreatePlaylist()
+  const { data, error, mutate, isPending } = useCreatePlaylist()
 
   return (
     <Flex pt={20} gap="lg" justify="center" align="center" direction="column">
@@ -20,7 +20,7 @@ export default function CreatePlaylistForm() {
           }}
           value={feeds}
           onChange={setFeeds}
-          error={isError}
+          error={error?.message}
         />
         <Flex justify={"right"} pt={20}>
           <Button
@@ -32,6 +32,14 @@ export default function CreatePlaylistForm() {
           </Button>
         </Flex>
       </Paper>
+
+      {data?.id && (
+        <Box>
+          <Text>Here is your created playlist id:</Text>
+          &nbsp;
+          <Text>{data.id}</Text>
+        </Box>
+      )}
     </Flex>
   )
 }
