@@ -1,5 +1,7 @@
+import { Box } from "@mantine/core"
+
 function App() {
-  return <>Hello World!</>
+  return <Box>Hello World!</Box>
 }
 
 export default App
