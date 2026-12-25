@@ -102,6 +102,7 @@ class CreatePlaylistSerializerTest(TestCase):
         self.assertEqual(serializer.validated_data, {})
         self.assertIn("feeds", serializer.errors)
 
+
 @override_settings(ALLOWED_HOSTS=["testserver"])
 class CreatePlaylistViewTest(TestCase):
     def setUp(self):
@@ -122,10 +123,7 @@ class CreatePlaylistViewTest(TestCase):
                 "url", flat=True
             )
         )
-        self.assertEqual(
-            db_feeds,
-            sorted(feeds)
-        )
+        self.assertEqual(db_feeds, sorted(feeds))
 
     def test_create_playlist_empty_payload(self):
         feeds = []
@@ -136,7 +134,8 @@ class CreatePlaylistViewTest(TestCase):
         )
 
         self.assertEqual(response.status_code, 400)
-        self.assertTrue(response.data["feeds"][0])
+        self.assertTrue(response.data["message"])
+        self.assertEqual(response.data["message"], "One or more feed URLs are invalid.")
         self.assertEqual(Playlist.objects.count(), 0)
 
     def test_create_playlist_bad_url(self):
@@ -148,5 +147,6 @@ class CreatePlaylistViewTest(TestCase):
         )
 
         self.assertEqual(response.status_code, 400)
-        self.assertTrue(response.data["feeds"][0])
+        self.assertTrue(response.data["message"])
+        self.assertEqual(response.data["message"], "One or more feed URLs are invalid.")
         self.assertEqual(Playlist.objects.count(), 0)

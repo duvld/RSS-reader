@@ -4,6 +4,10 @@ interface CreatePlaylistResponse {
   id: string
 }
 
+interface ApiError {
+  message: string
+}
+
 export function createPlaylist(feeds: string[]): Promise<CreatePlaylistResponse> {
   return fetch(`${API_URL}/api/playlists/`, {
     method: "POST",
@@ -11,7 +15,9 @@ export function createPlaylist(feeds: string[]): Promise<CreatePlaylistResponse>
     body: JSON.stringify({ feeds }),
   }).then((response) => {
     if (!response.ok) {
-      throw new Error(`Request failed: ${response.status}`)
+      return response.json().then((error: ApiError) => {
+        throw new Error(error.message)
+      })
     }
 
     return response.json() as Promise<CreatePlaylistResponse>
