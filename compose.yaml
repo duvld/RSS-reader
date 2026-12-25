@@ -1,5 +1,7 @@
 services:
     frontend:
+      stdin_open: true
+      tty: true
       build:
         context: ./frontend
         dockerfile: ../docker/frontend.Dockerfile
@@ -9,6 +11,8 @@ services:
         - "./frontend:/app"
         - "/app/node_modules"
     backend:
+      stdin_open: true
+      tty: true
       build:
         context: ./backend
         dockerfile: ../docker/backend.Dockerfile
