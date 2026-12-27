@@ -2,3 +2,5 @@ Django==6.1.4
 shortuuid
 djangorestframework==3.18.3
 django-cors-headers
+httpx==0.29.0
+feedparser==6.0.14

@@ -17,3 +17,5 @@ def create_playlist(feed_urls: list[str]) -> Playlist:
         playlist.feeds.add(*feeds)
 
         return playlist
+
+def fetch_feeds(feed_urls: list[str])

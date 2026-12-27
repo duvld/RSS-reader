@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+    <channel>
+        <title>Example Technology News</title>
+        <link>https://example.com</link>
+        <description>A fictional technology news feed for testing RSS readers.</description>
+        <language>en-us</language>
+
+        <item>
+            <title>Understanding Asynchronous Python</title>
+            <link>https://example.com/articles/async-python</link>
+            <pubDate>Fri, 25 Dec 2026 10:00:00 GMT</pubDate>
+            <guid>https://example.com/articles/async-python</guid>
+        </item>
+
+        <item>
+            <title>Building Better APIs</title>
+            <link>https://example.com/articles/better-apis</link>
+            <description>Practical principles for designing predictable and maintainable APIs.</description>
+            <pubDate>Thu, 24 Dec 2026 14:30:00 GMT</pubDate>
+            <guid>https://example.com/articles/better-apis</guid>
+        </item>
+
+        <item>
+            <title>Why Connection Pooling Matters</title>
+            <link>https://example.com/articles/connection-pooling</link>
+            <description>How reusing network connections can improve application performance.</description>
+            <pubDate>Wed, 23 Dec 2026 09:15:00 GMT</pubDate>
+            <guid>https://example.com/articles/connection-pooling</guid>
+        </item>
+        <item>
+            <title>Look at these cows</title>
+            <link>https://example.com/articles/async-python</link>
+            <description>What a tasteful and cultured painting.</description>
+            <media:content
+                url="https://commons.wikimedia.org/wiki/Special:FilePath/Three_Cows_Grazing_by_Claude_Monet.jpg"
+                medium="image"
+            />
+        </item>
+        <item>
+            <title>Landsat 4 in the Cleanroom</title>
+            <description>A look at the Landsat 4 satellite during preparation.</description>
+            <link>https://example.com/articles/landsat-cleanroom</link>
+            <media:content
+                url="https://assets.science.nasa.gov/content/dam/science/missions/landsat/landsat-4-6-mission-pages/Landsat-4-cleanroom1.mp4"
+                medium="video"
+                type="video/mp4"
+            />
+        </item>
+    </channel>
+</rss>
+
